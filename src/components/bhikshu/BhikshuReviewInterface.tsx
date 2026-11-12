@@ -27,7 +27,7 @@ const STYLE_PILLS = [
 ];
 
 const ARTIST_PILLS = [
-  { id: "Sandip", label: "SANDIP" },
+  { id: "Sandeep", label: "SANDEEP" },
   { id: "Rohan", label: "ROHAN" },
   { id: "Anthony", label: "ANTHONY" },
   { id: "Ashitosh", label: "ASHITOSH" }
@@ -318,7 +318,7 @@ export function BhikshuReviewInterface({
           <div className="flex-1 h-px bg-white/15" />
         </div>
 
-        {/* Artists Row: Sandip, Rohan, Anthony, Ashitosh - Perfect 4-Column Grid */}
+        {/* Artists Row: Sandeep, Rohan, Anthony, Ashitosh - Perfect 4-Column Grid */}
         <div className="grid grid-cols-4 gap-1.5 sm:gap-2 w-full max-w-[360px]">
           {ARTIST_PILLS.map((artist) => {
             const isSelected = selectedArtist === artist.id;
