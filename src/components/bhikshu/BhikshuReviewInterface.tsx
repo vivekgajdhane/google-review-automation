@@ -87,7 +87,24 @@ export function BhikshuReviewInterface({
     height: 35
   });
   const scrollTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
+  const toastTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
   const textareaRef = React.useRef<HTMLTextAreaElement>(null);
+
+  const getStyleHighlights = React.useCallback((pillId: string): string[] => {
+    if (pillId === "PIERCING") {
+      return [
+        "100% Sterile & Hygiene First",
+        "Patient & Gentle Artists",
+        "Clear Aftercare Guidance",
+        "Peaceful Studio Ambience"
+      ];
+    }
+    return [
+      "100% Sterile & Hygiene First",
+      "Incredibly Fine Lines",
+      "Peaceful Studio Ambience"
+    ];
+  }, []);
 
   // Recalculate scrollbar thumb size and position
   const updateScrollIndicator = React.useCallback(() => {
@@ -127,56 +144,50 @@ export function BhikshuReviewInterface({
   }, [generatedDraft, updateScrollIndicator]);
 
   React.useEffect(() => {
+    const prevBg = document.body.style.backgroundColor;
+    document.body.style.backgroundColor = "#28302B";
     return () => {
+      document.body.style.backgroundColor = prevBg;
       if (scrollTimeoutRef.current) {
         clearTimeout(scrollTimeoutRef.current);
+      }
+      if (toastTimeoutRef.current) {
+        clearTimeout(toastTimeoutRef.current);
       }
     };
   }, []);
 
-  // Generate review on mount or selection change
-  React.useEffect(() => {
+  const buildReviewDraft = React.useCallback(() => {
     const selectedItem = STYLE_PILLS.find((p) => p.id === selectedPill);
     const styleParam = selectedItem?.full || selectedPill;
 
-    const draft = generateReviewDraft({
+    return generateReviewDraft({
       businessName: business.name,
       course: styleParam,
       artist: selectedArtist,
-      highlights: [
-        "100% Sterile & Hygiene First",
-        "Incredibly Fine Lines",
-        "Peaceful Studio Ambience"
-      ],
+      highlights: getStyleHighlights(selectedPill),
       language: language
     });
-    setGeneratedDraft(draft);
-  }, [business.name, selectedPill, selectedArtist, language]);
+  }, [business.name, selectedPill, selectedArtist, language, getStyleHighlights]);
+
+  // Generate review on mount or selection change
+  React.useEffect(() => {
+    setGeneratedDraft(buildReviewDraft());
+  }, [buildReviewDraft]);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    if (toastTimeoutRef.current) {
+      clearTimeout(toastTimeoutRef.current);
+    }
+    toastTimeoutRef.current = setTimeout(() => setToastMessage(null), 3000);
+  };
 
   // Handle shuffle button with smooth circular spin
   const handleShuffle = () => {
     setRefreshRotation((prev) => prev + 360);
-    const selectedItem = STYLE_PILLS.find((p) => p.id === selectedPill);
-    const styleParam = selectedItem?.full || selectedPill;
-
-    const draft = generateReviewDraft({
-      businessName: business.name,
-      course: styleParam,
-      artist: selectedArtist,
-      highlights: [
-        "100% Sterile & Hygiene First",
-        "Incredibly Fine Lines",
-        "Peaceful Studio Ambience"
-      ],
-      language: language
-    });
-    setGeneratedDraft(draft);
+    setGeneratedDraft(buildReviewDraft());
     showToast("✨ Generated a new review draft!");
-  };
-
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 3000);
   };
 
   // 1-Tap Copy & Redirect to Google Review Composer
@@ -210,15 +221,15 @@ export function BhikshuReviewInterface({
   };
 
   return (
-    <div
-      className="min-h-screen text-[#FFFFFF] font-dm flex flex-col items-center justify-center p-4 sm:p-6 antialiased selection:bg-[#9C7A3C] selection:text-white relative overflow-x-hidden bg-[#28302B]"
-      style={{
-        backgroundImage: `radial-gradient(circle at 50% 10%, rgba(60, 71, 63, 0.45) 0%, rgba(28, 34, 30, 0.96) 100%), url('/assets/bhikshu-stone-bg.jpg')`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundAttachment: "fixed"
-      }}
-    >
+    <div className="min-h-screen text-[#FFFFFF] font-dm flex flex-col items-center justify-center p-4 sm:p-6 antialiased selection:bg-[#9C7A3C] selection:text-white relative overflow-x-hidden bg-[#28302B]">
+      {/* Fixed Stone Backdrop (avoids iOS Safari background-attachment: fixed zoom/stutter) */}
+      <div
+        className="fixed inset-0 pointer-events-none bg-[#28302B] bg-cover bg-center"
+        style={{
+          backgroundImage: `radial-gradient(circle at 50% 10%, rgba(60, 71, 63, 0.45) 0%, rgba(28, 34, 30, 0.96) 100%), url('/assets/bhikshu-stone-bg.jpg')`
+        }}
+        aria-hidden="true"
+      />
       {/* Toast Alert */}
       {toastMessage && (
         <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 max-w-sm w-11/12 px-5 py-3 bg-[#1F2723] text-[#FFFFFF] font-sora font-semibold text-xs rounded-2xl shadow-2xl flex items-center justify-center gap-2 border border-[#9C7A3C]/40 backdrop-blur-md animate-in fade-in slide-in-from-top-4 duration-300">

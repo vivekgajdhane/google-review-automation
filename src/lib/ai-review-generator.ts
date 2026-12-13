@@ -263,6 +263,8 @@ export function generateReviewDraft(params: ReviewGenerationParams): string {
   // 1. TATTOO STUDIO NICHE GENERATOR (Bhikshu Tattoo & Zen/Peace Ink Experience)
   // =========================================================================
   if (isTattoo) {
+    const isPiercing = Boolean(course && /piercing/i.test(course));
+
     if (language === "en") {
       if (sentiment === "not_good") {
         const notGoodOpenings = (artist && artist !== "ALL")
@@ -296,20 +298,32 @@ export function generateReviewDraft(params: ReviewGenerationParams): string {
         return `${op} ${obs} ${con}`.replace(/\s+/g, " ").trim();
       }
 
-      const openings = (artist && artist !== "ALL")
-        ? [
-            `Got my ${course || "custom tattoo"} done by ${artist} at ${businessName} and the experience was truly exceptional!`,
-            `Huge shoutout to ${artist} at ${businessName} in Viman Nagar! The line work and attention to detail are next-level.`,
-            `Had a wonderful inking session with ${artist} at ${businessName}—peace of mind, precision, and incredible art.`,
-            `${artist} at ${businessName} took the time to understand my vision and turned it into a breathtaking piece of art.`
-          ]
-        : [
-            `Got my ${course || "custom tattoo"} done at ${businessName} and the experience was truly exceptional!`,
-            `Such a peaceful, welcoming vibe at ${businessName}! Truly one of the finest tattoo studios in Pune.`,
-            `I got inked at ${businessName} in Viman Nagar and couldn't be happier with how my tattoo turned out.`,
-            `If you are looking for meaningful art and a peaceful, sterile session, ${businessName} is the absolute best.`,
-            `Had a wonderful inking experience at ${businessName}—peace of mind, precision, and incredible art.`
-          ];
+      const openings = isPiercing
+        ? (artist && artist !== "ALL"
+            ? [
+                `Got my body piercing done by ${artist} at ${businessName} and the experience was super smooth and comfortable!`,
+                `Huge shoutout to ${artist} at ${businessName} in Viman Nagar for such a gentle, hygienic body piercing session.`,
+                `Had a great body piercing experience with ${artist} at ${businessName}—sterile setup, calm guidance, and zero hassle.`
+              ]
+            : [
+                `Got my body piercing done at ${businessName} and the experience was super smooth and hygienic!`,
+                `Had a very comfortable and safe body piercing session at ${businessName} in Viman Nagar.`,
+                `If you are looking for a clean, gentle, and sterile body piercing experience, ${businessName} is the best.`
+              ])
+        : (artist && artist !== "ALL"
+            ? [
+                `Got my ${course || "custom tattoo"} done by ${artist} at ${businessName} and the experience was truly exceptional!`,
+                `Huge shoutout to ${artist} at ${businessName} in Viman Nagar! The line work and attention to detail are next-level.`,
+                `Had a wonderful inking session with ${artist} at ${businessName}—peace of mind, precision, and incredible art.`,
+                `${artist} at ${businessName} took the time to understand my vision and turned it into a breathtaking piece of art.`
+              ]
+            : [
+                `Got my ${course || "custom tattoo"} done at ${businessName} and the experience was truly exceptional!`,
+                `Such a peaceful, welcoming vibe at ${businessName}! Truly one of the finest tattoo studios in Pune.`,
+                `I got inked at ${businessName} in Viman Nagar and couldn't be happier with how my tattoo turned out.`,
+                `If you are looking for meaningful art and a peaceful, sterile session, ${businessName} is the absolute best.`,
+                `Had a wonderful inking experience at ${businessName}—peace of mind, precision, and incredible art.`
+              ]);
 
       const highlightMap: Record<string, string[]> = {
         "100% Sterile & Hygiene First": [
@@ -320,10 +334,15 @@ export function generateReviewDraft(params: ReviewGenerationParams): string {
           "The line work and detailing are super sharp, neat, and extraordinarily precise.",
           "Masterful execution on fine lines and shading—the finished art looks stunning and healed beautifully."
         ],
-        "Peaceful Studio Ambience": [
-          "The studio has a calm, meditative energy that makes the entire inking process gentle and relaxing.",
-          "A serene sanctuary with soothing vibes where you can truly connect your story to your tattoo."
-        ],
+        "Peaceful Studio Ambience": isPiercing
+          ? [
+              "The studio has a calm, reassuring energy that makes the entire piercing process gentle and stress-free.",
+              "A serene studio with soothing vibes where you feel completely comfortable and at ease."
+            ]
+          : [
+              "The studio has a calm, meditative energy that makes the entire inking process gentle and relaxing.",
+              "A serene sanctuary with soothing vibes where you can truly connect your story to your tattoo."
+            ],
         "Patient & Gentle Artists": [
           "The artists are so patient, gentle, and ensure you remain completely comfortable throughout the session.",
           "They checked in on my comfort regularly and made the whole sitting virtually painless."
@@ -332,22 +351,33 @@ export function generateReviewDraft(params: ReviewGenerationParams): string {
           "They took time to understand my story and created a personalized custom sketch tailored exactly to what I imagined.",
           "Patient consultation where my rough concept was transformed into a deeply meaningful piece of art."
         ],
-        "Clear Aftercare Guidance": [
-          "Provided clear instructions and healing guidance for smooth, hassle-free aftercare.",
-          "Detailed post-tattoo care advice ensured my tattoo healed with vibrant, crisp color retention."
-        ],
+        "Clear Aftercare Guidance": isPiercing
+          ? [
+              "Provided clear instructions and healing guidance for smooth, hassle-free piercing aftercare.",
+              "Detailed aftercare advice ensured my piercing healed cleanly with zero irritation."
+            ]
+          : [
+              "Provided clear instructions and healing guidance for smooth, hassle-free aftercare.",
+              "Detailed post-tattoo care advice ensured my tattoo healed with vibrant, crisp color retention."
+            ],
         "Transparent Pricing": [
           "Fair, upfront pricing with no hidden charges for such world-class quality craftsmanship.",
           "Complete transparency in consultation and pricing—truly honest artists."
         ]
       };
 
-      const conclusions = [
-        "Already planning my next piece with them! 10/10 recommendation.",
-        "Best tattoo studio in Viman Nagar and Pune. Highly recommended!",
-        "Huge respect to the team at " + businessName + " for such wonderful artistry and peace.",
-        "Worth every rupee. Truly connects your story to your ink!"
-      ];
+      const conclusions = isPiercing
+        ? [
+            "Best studio in Viman Nagar and Pune for safe, hygienic piercings. Highly recommended!",
+            "Worth every rupee. Smooth, sterile, and professional experience!",
+            `Huge thanks to the team at ${businessName} for making the piercing experience so comfortable.`
+          ]
+        : [
+            "Already planning my next piece with them! 10/10 recommendation.",
+            "Best tattoo studio in Viman Nagar and Pune. Highly recommended!",
+            "Huge respect to the team at " + businessName + " for such wonderful artistry and peace.",
+            "Worth every rupee. Truly connects your story to your ink!"
+          ];
 
       const opening = pickRandom(openings);
       const middleParts = highlights
@@ -392,32 +422,52 @@ export function generateReviewDraft(params: ReviewGenerationParams): string {
       }
 
       const courseText = course ? `${course} ke liye ` : "";
-      const openings = (artist && artist !== "ALL")
-        ? [
-            `${businessName} me ${artist} sir se apna tattoo karwaya, experience sach me shandar aur peaceful raha!`,
-            `Huge shoutout to ${artist} at ${businessName}! Detailing aur fine line work bilkul flawless kiya hai.`,
-            `Maine ${businessName} me ${artist} se custom tattoo banwaya aur finishing ekdum top-class aayi hai.`
-          ]
-        : [
-            `${businessName} me mera tattoo session sach me bahut peaceful aur shandar raha!`,
-            `Maine ${courseText}${businessName} select kiya aur ye mera ab tak ka sabse best tattoo experience tha.`,
-            `Viman Nagar me custom tattoo banwane ke liye ${businessName} se behtar studio koi nahi hai.`,
-            `Bahut hi calm, peaceful aur hygienic studio hai, tattoo finishing aur vibe dono top-class hain.`
-          ];
+      const openings = isPiercing
+        ? (artist && artist !== "ALL"
+            ? [
+                `${businessName} me ${artist} sir se body piercing karwayi, experience sach me smooth aur comfortable raha!`,
+                `Huge shoutout to ${artist} at ${businessName}! Piercing bilkul gently aur 100% hygiene ke saath ki gayi.`
+              ]
+            : [
+                `${businessName} me mera body piercing session bahut smooth, safe aur comfortable raha!`,
+                `Viman Nagar me safe aur hygienic body piercing ke liye ${businessName} se behtar studio koi nahi hai.`
+              ])
+        : (artist && artist !== "ALL"
+            ? [
+                `${businessName} me ${artist} sir se apna ${course || "tattoo"} karwaya, experience sach me shandar aur peaceful raha!`,
+                `Huge shoutout to ${artist} at ${businessName}! Detailing aur finishing bilkul flawless kiya hai.`,
+                `Maine ${businessName} me ${artist} se ${course || "custom tattoo"} banwaya aur finishing ekdum top-class aayi hai.`
+              ]
+            : [
+                `${businessName} me mera ${course || "tattoo"} session sach me bahut peaceful aur shandar raha!`,
+                `Maine ${courseText}${businessName} select kiya aur ye mera ab tak ka sabse best tattoo experience tha.`,
+                `Viman Nagar me ${course || "custom tattoo"} banwane ke liye ${businessName} se behtar studio koi nahi hai.`,
+                `Bahut hi calm, peaceful aur hygienic studio hai, tattoo finishing aur vibe dono top-class hain.`
+              ]);
 
       const highlightMap: Record<string, string[]> = {
-        "100% Sterile & Hygiene First": [
-          "Hygiene ka 100% dhyan rakha jata hai, fresh sterile needles mere samne open kiye gaye.",
-          "Studio ekdum clean aur hygienic hai, safely tattoo banwane ke liye best place."
-        ],
+        "100% Sterile & Hygiene First": isPiercing
+          ? [
+              "Hygiene ka 100% dhyan rakha jata hai, fresh sterile needles mere samne open kiye gaye.",
+              "Studio ekdum clean aur hygienic hai, safely piercing karwane ke liye best place."
+            ]
+          : [
+              "Hygiene ka 100% dhyan rakha jata hai, fresh sterile needles mere samne open kiye gaye.",
+              "Studio ekdum clean aur hygienic hai, safely tattoo banwane ke liye best place."
+            ],
         "Incredibly Fine Lines": [
           "Fine lines aur shading work itna clean hai ki tattoo ka look ekdum lifelike lag raha hai.",
           "Detailing aur finishing lajawab hai, har ek line bilkul sharp aur neat aayi hai."
         ],
-        "Peaceful Studio Ambience": [
-          "Studio ka vibe bohot shant aur positive hai, tattoo banwate waqt bilkul anxiety ya dar nahi laga.",
-          "Ekdum calm aur relaxing environment hai, aaram se poora session complete hua."
-        ],
+        "Peaceful Studio Ambience": isPiercing
+          ? [
+              "Studio ka vibe bohot shant aur positive hai, piercing ke waqt bilkul anxiety ya dar nahi laga.",
+              "Ekdum calm aur relaxing environment hai, aaram se poora session complete hua."
+            ]
+          : [
+              "Studio ka vibe bohot shant aur positive hai, tattoo banwate waqt bilkul anxiety ya dar nahi laga.",
+              "Ekdum calm aur relaxing environment hai, aaram se poora session complete hua."
+            ],
         "Patient & Gentle Artists": [
           "Artists ka nature bohot humble aur patient hai, pain ka poora dhyan rakhte hain.",
           "Artist ne bohot gently handle kiya aur baar-baar comfort check kiya."
@@ -426,22 +476,32 @@ export function generateReviewDraft(params: ReviewGenerationParams): string {
           "Meri thought aur story ko patiently sunke ekdum personalized design sketch kiya.",
           "Mere concept ko itni sundar custom art me convert kiya jo mere dil ke behad kareeb hai."
         ],
-        "Clear Aftercare Guidance": [
-          "Tattoo healing aur aftercare ke baare me sab kuch step-by-step samjhaya.",
-          "Proper aftercare routine batayi jisse tattoo bilkul smoothly heal ho gaya."
-        ],
+        "Clear Aftercare Guidance": isPiercing
+          ? [
+              "Piercing healing aur aftercare ke baare me sab kuch step-by-step samjhaya.",
+              "Proper aftercare routine batayi jisse piercing bilkul smoothly heal ho gayi."
+            ]
+          : [
+              "Tattoo healing aur aftercare ke baare me sab kuch step-by-step samjhaya.",
+              "Proper aftercare routine batayi jisse tattoo bilkul smoothly heal ho gaya."
+            ],
         "Transparent Pricing": [
           "Pricing bilkul fair aur transparent hai, world-class quality ke samne poora value for money hai.",
           "No hidden charges, honest consultation aur genuine pricing mila."
         ]
       };
 
-      const conclusions = [
-        "Pune me tattoo lovers ko yaha zaroor aana chahiye! Highly recommended.",
-        "Thank you " + businessName + " team for this beautiful ink! 5 stars!",
-        "Next tattoo bhi pakka yahi se banwaunga. Fantastic experience!",
-        "100% satisfied with the artwork. Keep it up!"
-      ];
+      const conclusions = isPiercing
+        ? [
+            "Pune me safe aur hygienic piercing ke liye yaha zaroor aana chahiye! Highly recommended.",
+            `Thank you ${businessName} team for such a smooth and comfortable experience! 5 stars!`
+          ]
+        : [
+            "Pune me tattoo lovers ko yaha zaroor aana chahiye! Highly recommended.",
+            "Thank you " + businessName + " team for this beautiful ink! 5 stars!",
+            "Next tattoo bhi pakka yahi se banwaunga. Fantastic experience!",
+            "100% satisfied with the artwork. Keep it up!"
+          ];
 
       const opening = pickRandom(openings);
       const middleParts = highlights
@@ -486,30 +546,45 @@ export function generateReviewDraft(params: ReviewGenerationParams): string {
       }
 
       const courseText = course ? `${course} के लिए ` : "";
-      const openings = (artist && artist !== "ALL")
-        ? [
-            `${businessName} में ${artist} जी से टैटू बनवाया और अनुभव वाकई अद्भुत और शांतिपूर्ण रहा।`,
-            `${businessName} के आर्टिस्ट ${artist} का काम और रेखाओं की बारीकी बेहद प्रशंसनीय है।`
-          ]
-        : [
-            `${businessName} में टैटू बनवाने का मेरा अनुभव अत्यंत शांत, सुखद और यादगार रहा।`,
-            `विमान नगर, पुणे में अर्थपूर्ण और उत्तम कलाकारी के लिए ${businessName} सबसे बेहतरीन टैटू स्टूडियो है।`,
-            `मैंने ${courseText}${businessName} में टैटू बनवाया और इसकी फिनिशिंग देखकर मन प्रसन्न हो गया।`
-          ];
+      const openings = isPiercing
+        ? (artist && artist !== "ALL"
+            ? [
+                `${businessName} में ${artist} जी से बॉडी पियर्सिंग करवाई और अनुभव वाकई बहुत सहज और सुरक्षित रहा।`,
+                `${businessName} के ${artist} का काम बहुत ही सौम्य, सटीक और स्वच्छ है।`
+              ]
+            : [
+                `${businessName} में बॉडी पियर्सिंग कराने का मेरा अनुभव अत्यंत सहज, सुरक्षित और सुखद रहा।`,
+                `विमान नगर, पुणे में सुरक्षित और हाइजीनिक पियर्सिंग के लिए ${businessName} सबसे बेहतरीन स्टूडियो है।`
+              ])
+        : (artist && artist !== "ALL"
+            ? [
+                `${businessName} में ${artist} जी से टैटू बनवाया और अनुभव वाकई अद्भुत और शांतिपूर्ण रहा।`,
+                `${businessName} के आर्टिस्ट ${artist} का काम और रेखाओं की बारीकी बेहद प्रशंसनीय है।`
+              ]
+            : [
+                `${businessName} में टैटू बनवाने का मेरा अनुभव अत्यंत शांत, सुखद और यादगार रहा।`,
+                `विमान नगर, पुणे में अर्थपूर्ण और उत्तम कलाकारी के लिए ${businessName} सबसे बेहतरीन टैटू स्टूडियो है।`,
+                `मैंने ${courseText}${businessName} में टैटू बनवाया और इसकी फिनिशिंग देखकर मन प्रसन्न हो गया।`
+              ]);
 
       const highlightMap: Record<string, string[]> = {
         "100% Sterile & Hygiene First": [
-          "यहाँ स्वच्छता और स्वच्छता के नियमों का शत-प्रतिशत पालन किया जाता है, नई सुइयां सामने खोली जाती हैं।",
+          "यहाँ स्वच्छता और हाइजीन के नियमों का शत-प्रतिशत पालन किया जाता है, नई सुइयां सामने खोली जाती हैं।",
           "स्टूडियो अत्यंत साफ-सुथरा और सुरक्षित है, जिससे पूरा भरोसा मिलता है।"
         ],
         "Incredibly Fine Lines": [
           "बारीक रेखाओं और शेडिंग का काम बहुत ही सटीक और शानदार तरीके से किया गया है।",
           "टैटू की डिटेलिंग बहुत ही खूबसूरत और जीवंत दिखती है।"
         ],
-        "Peaceful Studio Ambience": [
-          "स्टूडियो का वातावरण बहुत ही शांत, सकारात्मक और ध्यानमग्न है।",
-          "यहाँ का शांत माहौल टैटू बनवाते समय मन को पूरी तरह सुकून देता है।"
-        ],
+        "Peaceful Studio Ambience": isPiercing
+          ? [
+              "स्टूडियो का वातावरण बहुत ही शांत और सकारात्मक है।",
+              "यहाँ का शांत माहौल पूरी प्रक्रिया के दौरान मन को पूरी तरह सुकून देता है।"
+            ]
+          : [
+              "स्टूडियो का वातावरण बहुत ही शांत, सकारात्मक और ध्यानमग्न है।",
+              "यहाँ का शांत माहौल टैटू बनवाते समय मन को पूरी तरह सुकून देता है।"
+            ],
         "Patient & Gentle Artists": [
           "यहाँ के कलाकार अत्यंत धैर्यवान, विनम्र और अपने काम में निपुण हैं।",
           "उन्होंने पूरी प्रक्रिया के दौरान आराम का पूरा ध्यान रखा और दर्द बिल्कुल महसूस नहीं होने दिया।"
@@ -518,21 +593,31 @@ export function generateReviewDraft(params: ReviewGenerationParams): string {
           "उन्होंने मेरी भावना को समझकर एक बहुत ही सुंदर और अनूठा कस्टम डिजाइन तैयार किया।",
           "विचारों को इतनी सुंदर कला में ढालने के लिए विशेष धन्यवाद।"
         ],
-        "Clear Aftercare Guidance": [
-          "टैटू की देखभाल और हीलिंग के लिए बहुत ही स्पष्ट और उपयोगी निर्देश दिए गए।",
-          "आफ्टरकेयर के सही मार्गदर्शन से टैटू बहुत अच्छे से ठीक हो गया।"
-        ],
+        "Clear Aftercare Guidance": isPiercing
+          ? [
+              "पियर्सिंग की देखभाल और हीलिंग के लिए बहुत ही स्पष्ट और उपयोगी निर्देश दिए गए।",
+              "आफ्टरकेयर के सही मार्गदर्शन से पियर्सिंग बहुत अच्छे से ठीक हो गई।"
+            ]
+          : [
+              "टैटू की देखभाल और हीलिंग के लिए बहुत ही स्पष्ट और उपयोगी निर्देश दिए गए।",
+              "आफ्टरकेयर के सही मार्गदर्शन से टैटू बहुत अच्छे से ठीक हो गया।"
+            ],
         "Transparent Pricing": [
           "काम की उच्च गुणवत्ता को देखते हुए शुल्क बिल्कुल उचित और पारदर्शी है।",
           "किसी भी तरह का कोई छिपा हुआ शुल्क नहीं है।"
         ]
       };
 
-      const conclusions = [
-        "पुणे के सभी टैटू प्रेमियों के लिए यह स्टूडियो अत्यधिक अनुशंसित है!",
-        "इस खूबसूरत कला के लिए पूरी टीम का हार्दिक धन्यवाद।",
-        "५ में से ५ स्टार! अद्भुत अनुभव।"
-      ];
+      const conclusions = isPiercing
+        ? [
+            "पुणे में सुरक्षित और स्वच्छ पियर्सिंग के लिए यह स्टूडियो अत्यधिक अनुशंसित है!",
+            "इस सहज अनुभव के लिए पूरी टीम का हार्दिक धन्यवाद। ५ में से ५ स्टार!"
+          ]
+        : [
+            "पुणे के सभी टैटू प्रेमियों के लिए यह स्टूडियो अत्यधिक अनुशंसित है!",
+            "इस खूबसूरत कला के लिए पूरी टीम का हार्दिक धन्यवाद।",
+            "५ में से ५ स्टार! अद्भुत अनुभव।"
+          ];
 
       const opening = pickRandom(openings);
       const middleParts = highlights
